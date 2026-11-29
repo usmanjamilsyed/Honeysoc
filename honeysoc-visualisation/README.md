@@ -16,3 +16,18 @@ High-level architecture with a three-layer design: Ingestion Layer (honeypot sou
 Hash chain entries are combined into a batch root `H = SHA-256(Hash_1 || ... || Hash_n)`, which is signed with ML-DSA-44: `sigma = Sign(H, sk)`. With batch size 500 the pipeline reaches 107,215 events/sec, about a 25.14% throughput reduction relative to the SHA-256 baseline.
 
 ![Figure 3](fig3_batch_signing_ml_dsa_44.png)
+
+## Figure 4: Throughput comparison across configurations
+CPU only (172,688 events/sec), local Redis with SHA-256 baseline (143,215), local Redis with ML-DSA-44 (107,215) and cloud Redis via Upstash (3,116). Network I/O, not cryptography, is the main bottleneck.
+
+![Figure 4](fig4_throughput_comparison.png)
+
+## Figure 5: Bottleneck analysis across components
+SHA-256 hashing (154,615 ops/sec), hash chain verification (1,178,476 entries/sec), SHA-256 pipeline (143,215 events/sec), ML-DSA-44 pipeline (107,215 events/sec) and cloud Redis (3,116 events/sec).
+
+![Figure 5](fig5_bottleneck_analysis.png)
+
+## Figure 6: Tamper detection timeline in the hash chain
+State 1 shows a valid chain. In State 2 an entry is modified, which breaks the hash chain from that entry onward and raises an alert within about 1-2 seconds in the tested configuration.
+
+![Figure 6](fig6_tamper_detection_timeline.png)
