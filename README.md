@@ -8,7 +8,6 @@ A decoupled honeypot telemetry pipeline that makes stored logs **tamper-evident*
 
 Preprint submitted to Elsevier, 2026.
 
-**Mirror:** https://github.com/wrozina4-ui/honeysoc_visualization
 
 ---
 
