@@ -148,7 +148,7 @@ Credentials are never stored in the code; pass them through `REDIS_URL`.
 | Transport | Redis Streams | Redis Streams (`XADD` / `XREAD`) in the live workflow; the simulation uses an in-memory queue |
 | Verification and signing | Separate signing agent and verification engine | `signing_agent.py` and `verify_engine.py`. Public key is shared through a file; no dashboard, no automated isolation or response actions |
 
-## Paper Figures
+## HoneySOC Visualization
 
 ![Figure 1: HoneySOC system architecture](honeysoc-visualization/fig1_system_architecture.png)
 
