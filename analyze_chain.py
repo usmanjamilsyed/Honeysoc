@@ -1,3 +1,14 @@
+"""Extra offline analysis of the HoneySOC hash chain (reuses simulate.py, no network/Redis).
+
+1. Tamper sweep: modify each of the 100 events in turn and record whether verify() fails.
+2. Reorder sweep: swap each adjacent pair and record whether verify() fails.
+3. Full-rewrite case: an attacker edits an event AND recomputes all later hashes.
+   verify() alone accepts this; comparing the head hash with an independently
+   stored trusted checkpoint detects it.
+4. Benchmark repeats: 10,000-event hash-chain throughput over several runs.
+
+Writes CSV/JSON and figures into results/.
+"""
 import hashlib
 import json
 import statistics
@@ -40,16 +51,19 @@ def rewrite_from(chain, idx, new_type="modified"):
 chain = build()
 trusted_head = chain[-1]["hash"]
 
+# 1 tamper sweep
 tamper = []
 for i in range(N):
     t = deepcopy(chain)
     t[i]["event"]["attack_type"] = "modified"
     tamper.append({"position": i, "detected": not verify(t)})
+# 2 reorder sweep
 reorder = []
 for i in range(N - 1):
     r = deepcopy(chain)
     r[i], r[i + 1] = r[i + 1], r[i]
     reorder.append({"position": i, "detected": not verify(r)})
+# 3 full rewrite
 rewrite = []
 for i in range(N):
     w = rewrite_from(chain, i)
@@ -57,6 +71,7 @@ for i in range(N):
                     "verify_alone_detects": not verify(w),
                     "checkpoint_detects": w[-1]["hash"] != trusted_head})
 
+# 4 benchmark repeats
 def bench(n=10000):
     prev, log = GENESIS, {"event_id": 0, "attack_type": "SQL_Injection", "attacker_ip": "192.168.1.100",
                           "timestamp": "2026-06-28T12:00:00Z"}
@@ -88,6 +103,7 @@ with open(OUT / "benchmark_runs.csv", "w", newline="") as f:
     for i, v in enumerate(runs, 1):
         w.writerow([i, round(v, 1)])
 
+# figures
 labels = ["Tamper\n(1 event edited)", "Reorder\n(adjacent swap)", "Full rewrite\nverify() only", "Full rewrite\ntrusted checkpoint"]
 vals = [100 * sum(x["detected"] for x in tamper) / N,
         100 * sum(x["detected"] for x in reorder) / (N - 1),
