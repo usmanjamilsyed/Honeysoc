@@ -92,3 +92,31 @@ Raw outputs: `results/simulate_output.json`, `results/benchmark_output.txt`, `re
 - A hash chain provides tamper evidence, not tamper prevention: without an independently trusted checkpoint, a full rewrite of later hashes is not detected.
 - Events are synthetic. The live Redis workflow (`soc_ingestion.py` with `honeypot_sender.py`) has not been tested end to end in this repository.
 - The original hard-coded credentials were removed and must be rotated before reuse of the source service.
+
+## HoneySOC Visualisation
+
+Figures from the paper and a visual simulation of the pipeline are in [`honeysoc-visualisation/`](honeysoc-visualisation/).
+
+### Paper figures
+
+![Figure 1: System architecture](honeysoc-visualisation/fig1_system_architecture.png)
+
+![Figure 2: Methodology workflow](honeysoc-visualisation/fig2_methodology_workflow.png)
+
+![Figure 3: Batch signing with ML-DSA-44](honeysoc-visualisation/fig3_batch_signing_ml_dsa_44.png)
+
+| Figure 4: Throughput comparison | Figure 5: Bottleneck analysis |
+|---|---|
+| ![Figure 4](honeysoc-visualisation/fig4_throughput_comparison.png) | ![Figure 5](honeysoc-visualisation/fig5_bottleneck_analysis.png) |
+
+![Figure 6: Tamper detection timeline](honeysoc-visualisation/fig6_tamper_detection_timeline.png)
+
+### Simulation
+
+![HoneySOC simulation animation](honeysoc-visualisation/simulation/results/simulation_animation.gif)
+
+| Tamper detection by attack type | Measured throughput |
+|---|---|
+| ![Detection by attack](honeysoc-visualisation/simulation/results/detection_by_attack.png) | ![Throughput](honeysoc-visualisation/simulation/results/throughput_measured.png) |
+
+Code and details: [`honeysoc-visualisation/simulation/`](honeysoc-visualisation/simulation/).
