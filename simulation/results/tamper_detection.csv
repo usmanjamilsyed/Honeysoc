@@ -1,0 +1,12 @@
+attack,trials,detected_by_chain_alone,detected_by_chain_plus_mldsa44
+Modify entry,100,100,100
+Modify + recompute hashes,100,0,100
+Delete entry,100,100,100
+Delete + recompute hashes,100,0,100
+Inject entry,100,100,100
+Inject + recompute hashes,100,0,100
+Reorder entries,100,100,100
+Reorder + recompute hashes,100,0,100
+Truncate tail,100,0,100
+Forge checkpoints (old signature),100,0,100
+Forge checkpoints (attacker key),100,0,100
