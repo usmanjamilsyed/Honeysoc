@@ -115,8 +115,6 @@ Figures from the paper and a visual simulation of the pipeline are in [`honeysoc
 
 ![HoneySOC simulation animation](honeysoc-visualisation/simulation/results/simulation_animation.gif)
 
-| Tamper detection by attack type | Measured throughput |
-|---|---|
-| ![Detection by attack](honeysoc-visualisation/simulation/results/detection_by_attack.png) | ![Throughput](honeysoc-visualisation/simulation/results/throughput_measured.png) |
+![Tamper detection by attack type](honeysoc-visualisation/simulation/results/detection_by_attack.png)
 
 Code and details: [`honeysoc-visualisation/simulation/`](honeysoc-visualisation/simulation/).
