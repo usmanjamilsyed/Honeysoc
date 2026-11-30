@@ -1,44 +1,47 @@
-import redis
 import json
-import hashlib
+import os
 
+from honeysoc_core import GENESIS, STREAM_CHAIN, STREAM_TELEMETRY, digest
 from redis_config import create_client
 
 r = create_client()
+IDLE_EXIT = os.environ.get("IDLE_EXIT") == "1"
 
-print("HoneySOC Secure Engine Online. Initializing Hash Chain...")
+print("HoneySOC ingestion online. Reading", STREAM_TELEMETRY, "-> writing", STREAM_CHAIN)
 
-# The Genesis Hash (The starting point for our cryptographic chain)
-previous_hash = hashlib.sha256(b"HoneySOC_Genesis_Block").hexdigest()
+last_id = "0"
+previous_hash = GENESIS
+seq = 0
+
+tail = r.xrevrange(STREAM_CHAIN, count=1)
+if tail:
+    fields = {k.decode(): v.decode() for k, v in tail[0][1].items()}
+    previous_hash = fields["hash"]
+    seq = int(fields["seq"]) + 1
+    last_id = fields["source_id"]
 
 while True:
     try:
-        # Pull logs from the queue
-        log_data = r.brpop('soc_queue', timeout=5)
-        
-        if log_data:
-            queue_name, data = log_data
-            parsed_log = json.loads(data.decode('utf-8'))
-            
-            # --- CRYPTOGRAPHIC HASH CHAIN LOGIC ---
-            # 1. Combine current log data with the PREVIOUS hash
-            log_string = json.dumps(parsed_log, sort_keys=True)
-            chain_data = log_string + previous_hash
-            
-            # 2. Generate the NEW hash for this specific log
-            current_hash = hashlib.sha256(chain_data.encode('utf-8')).hexdigest()
-            
-            # 3. Display the locked log
-            print(f"\n[+] LATCHED: {parsed_log['attack_type']} from {parsed_log['attacker_ip']}")
-            print(f"    [-] Prev Link : {previous_hash[:20]}...")
-            print(f"    [-] Curr Link : {current_hash[:20]}...")
-            
-            # 4. Update the previous hash for the next loop (The Chain effect)
+        resp = r.xread({STREAM_TELEMETRY: last_id}, count=500, block=5000)
+        if not resp:
+            if IDLE_EXIT:
+                break
+            print("No new telemetry, waiting...")
+            continue
+        for source_id, fields in resp[0][1]:
+            event = json.loads(fields[b"data"].decode())
+            current_hash = digest(event, previous_hash)
+            r.xadd(STREAM_CHAIN, {
+                "seq": seq,
+                "source_id": source_id.decode(),
+                "event": json.dumps(event, sort_keys=True),
+                "previous_hash": previous_hash,
+                "hash": current_hash,
+            })
+            print(f"[+] #{seq} {event['attack_type']} from {event['attacker_ip']}  {previous_hash[:12]}... -> {current_hash[:12]}...")
             previous_hash = current_hash
-            
-        else:
-            print("Queue is empty, waiting for new attacks...")
-            
+            seq += 1
+            last_id = source_id
     except KeyboardInterrupt:
-        print("\nEngine stopped by user.")
+        print("\nIngestion stopped.")
         break

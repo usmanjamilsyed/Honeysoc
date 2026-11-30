@@ -1,4 +1,3 @@
-"""Redis connection settings supplied by the runtime environment."""
 import os
 import redis
 

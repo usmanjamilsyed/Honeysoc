@@ -1,4 +1,5 @@
-__pycache__/
-.venv/
 .env
+.venv/
+__pycache__/
 *.pyc
+signing_agent.pub

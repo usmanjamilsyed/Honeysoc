@@ -1,4 +1,3 @@
-"""Offline demonstration of the supplied HoneySOC hash-chain algorithm."""
 import hashlib
 import json
 from copy import deepcopy

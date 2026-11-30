@@ -25,29 +25,3 @@ python honeysoc_visual_sim.py      # writes everything to results/
 | `detection_by_attack.png`, `tamper_detection.csv` | Detection rate per attack: hash chain alone vs chain + signed checkpoints |
 | `throughput_measured.png`, `throughput_measured.csv` | Measured events/sec for chain only and for batch sizes 100, 200, 500 |
 | `simulation_log.txt` | Console log of the run |
-
-## Results
-
-![Simulation animation](results/simulation_animation.gif)
-
-### Key frames
-
-| Ingestion and signing | Intact log |
-|---|---|
-| ![Ingestion](results/frame_01_ingestion.png) | ![Intact](results/frame_02_intact.png) |
-
-| Attack 1: entry edited | Attack 1: detected by hash chain |
-|---|---|
-| ![Attack 1](results/frame_03_attack1.png) | ![Attack 1 detected](results/frame_04_attack1_detected.png) |
-
-| Attack 2: edit and recompute hashes | Hash chain alone is fooled |
-|---|---|
-| ![Attack 2](results/frame_05_attack2.png) | ![Chain fooled](results/frame_06_attack2_chain_fooled.png) |
-
-![Attack 2 detected by ML-DSA-44 checkpoints](results/frame_07_attack2_detected.png)
-
-### Charts
-
-![Tamper detection by attack type](results/detection_by_attack.png)
-
-![Measured throughput](results/throughput_measured.png)
