@@ -94,7 +94,7 @@ requirements.txt             Redis client
 requirements-analysis.txt    Plotting dependencies
 .env.example                 Example REDIS_URL (documentation only, not auto-loaded)
 results/                     Outputs of simulate.py, benchmark.py and analyze_chain.py
-figures/                     Figures 1-6 of the paper
+honeysoc-visualization/       Figures 1-6 of the paper
 simulation/                  Visual simulation: SHA-256 chain + real ML-DSA-44 checkpoints
   honeysoc_visual_sim.py     Simulation, attacks, benchmark, GIF and chart generation
   requirements-sim.txt
@@ -150,17 +150,17 @@ Credentials are never stored in the code; pass them through `REDIS_URL`.
 
 ## Paper Figures
 
-![Figure 1: HoneySOC system architecture](figures/fig1_system_architecture.png)
+![Figure 1: HoneySOC system architecture](honeysoc-visualization/fig1_system_architecture.png)
 
-![Figure 2: Methodology workflow](figures/fig2_methodology_workflow.png)
+![Figure 2: Methodology workflow](honeysoc-visualization/fig2_methodology_workflow.png)
 
-![Figure 3: Batch signing with ML-DSA-44](figures/fig3_batch_signing_ml_dsa_44.png)
+![Figure 3: Batch signing with ML-DSA-44](honeysoc-visualization/fig3_batch_signing_ml_dsa_44.png)
 
 | Throughput Comparison | Bottleneck Analysis |
 |---|---|
-| ![Figure 4](figures/fig4_throughput_comparison.png) | ![Figure 5](figures/fig5_bottleneck_analysis.png) |
+| ![Figure 4](honeysoc-visualization/fig4_throughput_comparison.png) | ![Figure 5](honeysoc-visualization/fig5_bottleneck_analysis.png) |
 
-![Figure 6: Tamper detection timeline](figures/fig6_tamper_detection_timeline.png)
+![Figure 6: Tamper detection timeline](honeysoc-visualization/fig6_tamper_detection_timeline.png)
 
 ## Simulation Results
 
